@@ -1,0 +1,95 @@
+.banner h1 {
+     background-image: url('GG.jpg');
+     background-size: cover;
+      color:#2C2C2C;
+      font-size: 100px;
+      accent-color: #D4AF37;
+      text-align: center;
+      font-family:'Dancing Script', cursive;
+    }
+    .Sale{
+         background-image: url('SG.jpg');
+     background-size: cover;
+      color:#2C2C2C;
+      font-size: 4em;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+
+    }
+    .Sale h1{
+      color:#D4AF37;
+      
+    }
+    header {
+  background-color:#F9C5D5;
+  gap: 20px;
+  
+    }
+    header .logo{
+        text-align: right;
+       height: 80px;
+       width: 80px;
+    }
+
+body{
+    background-color: #FFFDFB;
+}
+footer {
+  background-color:#F9C5D5;
+  padding: 10px;
+  text-align: center;
+}
+button {
+  background-color: #7fa593;
+  border-color: #D4AF37;
+  padding: 10px 20px;
+  margin: 0 5px;
+  font-size: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+.background {
+  background-color: #F9C5D5;
+  background-position: center;
+      color:#2C2C2C;
+      font-size: 4em;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+    }
+    .Product {
+    display: flex;             
+    flex-wrap: wrap;     
+    justify-content: center;
+    gap: 20px;                 
+    padding: 20px;
+}
+    .PP {
+  background-color: #FFFDFB;
+  width: 230px;
+      color:#2C2C2C;
+      font-size: 18px;
+      text-align: center;
+      font-family: 'Playfair Display', 'Georgia', serif; 
+      padding: 40px 20px; 
+      border-radius: 12px;
+    }
+    .Contacts {
+      background-color: #7fa593;
+      width: 650px;
+      height: 300px;
+      color:#2C2C2C;
+      font-size: 20px;
+      padding: 40px 40px;
+      text-align: center; 
+      border-radius: 12px;
+      justify-content: center;
+      display: flex;
+      margin-top: 100px;        
+      margin-left: auto;         
+      margin-right: auto;
+      flex-direction: column;
+    }
+    .Social{
+      flex-direction: row;
+    }
+    
