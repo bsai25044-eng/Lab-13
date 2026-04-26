@@ -300,7 +300,9 @@ END$$
 
 DELIMITER ;
 
-DROP TRIGGER IF EXISTS trg_land_sale;
+DELIMITER $$
+
+DROP TRIGGER IF EXISTS trg_land_sale$$
 
 CREATE TRIGGER trg_land_sale
 AFTER INSERT ON LandDeeds
@@ -311,7 +313,7 @@ BEGIN
     WHERE land_id = NEW.land_id;
 END$$
 
-DROP TRIGGER IF EXISTS trg_check_land_fertility;
+DROP TRIGGER IF EXISTS trg_check_land_fertility$$
 
 CREATE TRIGGER trg_check_land_fertility
 BEFORE INSERT ON Production
