@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}People – MedievalKingdom{% endblock %}
+
+{% block content %}
+<h2>👤 People Records</h2>
+
+<form method="GET" class="filter-form">
+    <input
+        type="text"
+        name="q"
+        placeholder="Search by first or last name…"
+        value="{{ q }}"
+    >
+    <select name="social_class">
+        <option value="">All Classes</option>
+        {% for c in classes %}
+            <option value="{{ c }}" {% if social_class == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">🔍 Search</button>
+    {% if q or social_class %}
+        <a href="{{ url_for('people_list') }}" class="btn-clear">✖ Clear</a>
+    {% endif %}
+</form>
+
+<p class="record-count">{{ people|length }} record(s) found.</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>Gender</th>
+                <th>Religion</th>
+                <th>Social Class</th>
+                <th>Lord ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in people %}
+            <tr>
+                <td>{{ p.person_id }}</td>
+                <td>{{ p.first_name }} {{ p.last_name or '' }}</td>
+                <td>{{ p.dob }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.religion or '—' }}</td>
+                <td><span class="badge badge-{{ p.social_class | lower }}">{{ p.social_class }}</span></td>
+                <td>{{ p.lord_id or '—' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="no-data">No records found. Try a different search or <a href="{{ url_for('add_person') }}">add a person</a>.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Add Person – MedievalKingdom{% endblock %}
+
+{% block content %}
+<h2>➕ Add a New Person</h2>
+<p class="subtitle">Fields marked with <span class="required-star">*</span> are required.</p>
+
+<form method="POST" class="form-grid">
+
+    <label>
+        First Name <span class="required-star">*</span>
+        <input type="text" name="first_name" required placeholder="e.g. Arthur">
+    </label>
+
+    <label>
+        Last Name
+        <input type="text" name="last_name" placeholder="e.g. Pendragon (optional)">
+    </label>
+
+    <label>
+        Date of Birth <span class="required-star">*</span>
+        <input type="date" name="dob" required>
+    </label>
+
+    <label>
+        Gender <span class="required-star">*</span>
+        <select name="gender" required>
+            <option value="">— select —</option>
+            <option value="M">M (Male)</option>
+            <option value="F">F (Female)</option>
+        </select>
+    </label>
+
+    <label>
+        Religion
+        <input type="text" name="religion" placeholder="e.g. Christian (optional)">
+    </label>
+
+    <label>
+        Social Class <span class="required-star">*</span>
+        <select name="social_class" required>
+            <option value="Commoner">Commoner</option>
+            <option value="Noble">Noble</option>
+            <option value="Royal">Royal</option>
+            <option value="Crown">Crown</option>
+            <option value="Slave">Slave</option>
+            <option value="Peasant">Peasant</option>
+        </select>
+    </label>
+
+    <label>
+        Father ID
+        <input type="number" name="father_id" min="1" placeholder="Enter existing person_id (optional)">
+    </label>
+
+    <label>
+        Lord ID <span class="note">(required for non-Crown by DB trigger)</span>
+        <input type="number" name="lord_id" min="1" placeholder="Enter existing lord_id (optional for Crown)">
+    </label>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-green">✅ Save Person</button>
+        <a href="{{ url_for('people_list') }}" class="btn">Cancel</a>
+    </div>
+
+</form>
+{% endblock %}
