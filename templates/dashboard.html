@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – MedievalKingdom{% endblock %}
+
+{% block content %}
+<h2>📊 Kingdom Dashboard</h2>
+<p class="subtitle">Overview of all records in your medieval database.</p>
+
+<div class="cards">
+    <div class="card">
+        <h3>👤 People</h3>
+        <p>{{ stats.people_count }}</p>
+    </div>
+    <div class="card">
+        <h3>🏰 Lords</h3>
+        <p>{{ stats.lords_count }}</p>
+    </div>
+    <div class="card">
+        <h3>🗺️ Regions</h3>
+        <p>{{ stats.regions_count }}</p>
+    </div>
+    <div class="card">
+        <h3>🌾 Lands</h3>
+        <p>{{ stats.lands_count }}</p>
+    </div>
+    <div class="card">
+        <h3>🏪 Shops</h3>
+        <p>{{ stats.shops_count }}</p>
+    </div>
+    <div class="card">
+        <h3>🌿 Crops</h3>
+        <p>{{ stats.crops_count }}</p>
+    </div>
+</div>
+
+<div class="quick-links">
+    <h3>Quick Actions</h3>
+    <a href="{{ url_for('people_list') }}" class="btn">View All People</a>
+    <a href="{{ url_for('add_person') }}" class="btn btn-green">➕ Add a Person</a>
+</div>
+{% endblock %}
